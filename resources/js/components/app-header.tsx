@@ -35,7 +35,7 @@ type Props = {
 
 const mainNavItems: NavItem[] = [
     { title: 'Home', href: '/' },
-    { title: 'About Us', href: '/about' },
+    { title: 'About Us', href: '/aboutus' },
     { title: 'Products', href: '/products' },
     { title: 'News and Events', href: '/news-events' },
     { title: 'Careers', href: '/careers' },

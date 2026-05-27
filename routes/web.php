@@ -16,6 +16,10 @@ Route::get('/branches', [BranchController::class, 'index'])->name('branches.inde
 Route::get('/branches/api/list', [BranchController::class, 'list'])->name('branches.list');
 Route::get('/branches/{slug}', [BranchController::class, 'show'])->name('branches.show');
 
+Route::get('/aboutus', function () {
+    return inertia('aboutus');
+})->name('aboutus');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });
