@@ -151,7 +151,7 @@ $logoUrl = asset('pp_logo.png');
                     </div>
                 </div>
             <?php else: ?>
-                <a href="/login" class="ml-1 px-4 py-2 rounded-lg font-medium text-white hover:bg-white/10">Log in</a>
+                <!-- <a href="/login" class="ml-1 px-4 py-2 rounded-lg font-medium text-white hover:bg-white/10">Log in</a> -->
             <?php endif; ?>
         </div>
     </div>
