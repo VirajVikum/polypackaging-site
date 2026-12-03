@@ -18,7 +18,8 @@ $navPhoneHref = preg_replace('/[^0-9+]/', '', $navPhone) ?? '';
 $user = auth_user();
 $flash = pull_flash();
 $errors = pull_errors();
-$logoPath = 'M17.2 5.63325L8.6 0.855469L0 5.63325V32.1434L16.2 41.1434L32.4 32.1434V23.699L40 19.4767V9.85547L31.4 5.07769L22.8 9.85547V18.2999L17.2 21.411V5.63325ZM38 18.2999L32.4 21.411V15.2545L38 12.1434V18.2999ZM36.9409 10.4439L31.4 13.5221L25.8591 10.4439L31.4 7.36561L36.9409 10.4439ZM24.8 18.2999V12.1434L30.4 15.2545V21.411L24.8 18.2999ZM23.8 20.0323L29.3409 23.1105L16.2 30.411L10.6591 27.3328L23.8 20.0323ZM7.6 27.9212L15.2 32.1434V38.2999L2 30.9666V7.92116L7.6 11.0323V27.9212ZM8.6 9.29991L3.05913 6.22165L8.6 3.14339L14.1409 6.22165L8.6 9.29991ZM30.4 24.8101L17.2 32.1434V38.2999L30.4 30.9666V24.8101ZM9.6 11.0323L15.2 7.92117V22.5221L9.6 25.6333V11.0323Z';
+// $logoPath = 'M17.2 5.63325L8.6 0.855469L0 5.63325V32.1434L16.2 41.1434L32.4 32.1434V23.699L40 19.4767V9.85547L31.4 5.07769L22.8 9.85547V18.2999L17.2 21.411V5.63325ZM38 18.2999L32.4 21.411V15.2545L38 12.1434V18.2999ZM36.9409 10.4439L31.4 13.5221L25.8591 10.4439L31.4 7.36561L36.9409 10.4439ZM24.8 18.2999V12.1434L30.4 15.2545V21.411L24.8 18.2999ZM23.8 20.0323L29.3409 23.1105L16.2 30.411L10.6591 27.3328L23.8 20.0323ZM7.6 27.9212L15.2 32.1434V38.2999L2 30.9666V7.92116L7.6 11.0323V27.9212ZM8.6 9.29991L3.05913 6.22165L8.6 3.14339L14.1409 6.22165L8.6 9.29991ZM30.4 24.8101L17.2 32.1434V38.2999L30.4 30.9666V24.8101ZM9.6 11.0323L15.2 7.92117V22.5221L9.6 25.6333V11.0323Z';
+$logoUrl = asset('pp_logo.png');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -44,25 +45,25 @@ $logoPath = 'M17.2 5.63325L8.6 0.855469L0 5.63325V32.1434L16.2 41.1434L32.4 32.1
     </script>
 </head>
 <body class="font-sans antialiased">
-<div id="site-header" class="sticky top-0 z-40 w-full bg-black/80 border-b border-sidebar-border/80 shadow-none">
+<div id="site-header" class="sticky top-0 z-40 w-full border-b border-sidebar-border/80 shadow-none" style="background-color: rgba(223, 222, 234, 0.8);">
     <div class="flex items-center w-full px-4 md:px-8 h-12">
         <div class="nav-contact">
             <?php if ($navAddress !== ''): ?>
                 <span class="nav-contact__item" title="<?= e($navAddress) ?>">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    <span class="nav-contact__address"><?= e($navAddress) ?></span>
+                    <span class="nav-contact__address text-black"><?= e($navAddress) ?></span>
                 </span>
             <?php endif; ?>
             <?php if ($navEmail !== ''): ?>
                 <a href="mailto:<?= e($navEmail) ?>" class="nav-contact__item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
-                    <span><?= e($navEmail) ?></span>
+                    <span class=" text-black"><?= e($navEmail) ?></span>
                 </a>
             <?php endif; ?>
             <?php if ($navPhone !== ''): ?>
                 <a href="tel:<?= e($navPhoneHref) ?>" class="nav-contact__item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"></path></svg>
-                    <span><?= e($navPhone) ?></span>
+                    <span class=" text-black"><?= e($navPhone) ?></span>
                 </a>
             <?php endif; ?>
         </div>
@@ -85,12 +86,12 @@ $logoPath = 'M17.2 5.63325L8.6 0.855469L0 5.63325V32.1434L16.2 41.1434L32.4 32.1
         </button>
 
         <a href="/" class="flex items-center space-x-2 group" aria-label="Home">
-            <div class="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                <svg class="size-5 fill-current text-white" viewBox="0 0 40 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="<?= e($logoPath) ?>"></path></svg>
+            <div class="flex items-center justify-center">
+                <img src="<?= e($logoUrl) ?>" alt="Polypackaging logo" class="h-14 w-auto object-contain">
             </div>
-            <div class="ml-1 grid flex-1 text-left text-sm">
+            <!-- <div class="ml-1 grid flex-1 text-left text-sm">
                 <span class="mb-0.5 truncate leading-tight font-semibold text-white"><?= e(site_setting('site.app_name', 'Polypackaging pvt ltd')) ?></span>
-            </div>
+            </div> -->
         </a>
 
         <div class="ml-auto flex items-center space-x-2">
@@ -99,7 +100,7 @@ $logoPath = 'M17.2 5.63325L8.6 0.855469L0 5.63325V32.1434L16.2 41.1434L32.4 32.1
                     <?php foreach ($navItems as $item): ?>
                         <?php
                         $isActive = $item['href'] === '/' ? $currentPath === '/' : str_starts_with($currentPath, $item['href']);
-                        $linkClasses = 'px-4 py-2 rounded-lg font-medium transition-all duration-200 text-white hover:bg-red-100 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-600';
+                        $linkClasses = 'px-4 py-2 rounded-lg font-medium transition-all duration-200 text-black hover:bg-red-100 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-600';
                         ?>
                         <li class="relative flex h-full items-center">
                             <?php if ($item['title'] === 'Products' && $navTypes !== []): ?>
@@ -160,7 +161,7 @@ $logoPath = 'M17.2 5.63325L8.6 0.855469L0 5.63325V32.1434L16.2 41.1434L32.4 32.1
     <div class="mobile-menu-backdrop absolute inset-0 bg-black/50" data-close-mobile-menu></div>
     <div class="relative h-full w-72 max-w-[85%] overflow-y-auto bg-white p-4 shadow-xl">
         <div class="mb-6 flex items-center justify-between">
-            <svg class="size-8 fill-current text-red-600" viewBox="0 0 40 42" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="<?= e($logoPath) ?>"></path></svg>
+            <img src="<?= e($logoUrl) ?>" alt="Polypackaging logo" class="h-14 w-auto object-contain">
             <button type="button" class="text-2xl text-black" aria-label="Close menu" data-close-mobile-menu>&times;</button>
         </div>
         <nav class="flex flex-col space-y-4 text-sm">
