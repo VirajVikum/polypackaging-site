@@ -21,7 +21,7 @@ $clientImages = site_json('home.client_images');
                 <img class="main-slide absolute top-0 left-0 w-full h-full object-cover z-10 <?= $index === 0 ? '' : 'hidden' ?>" src="<?= e($image['src']) ?>" alt="<?= e($image['alt']) ?>" data-text="<?= e($image['text']) ?>" data-main-slide>
             <?php endforeach; ?>
             <div class="absolute left-0 bottom-0 w-full flex flex-col items-start justify-end z-20 p-8 pointer-events-none">
-                <span id="main-slider-text" class="text-2xl md:text-4xl font-bold text-left px-0 py-0 pb-0 tracking-tight transition-all duration-1000 ease-out" style="font-family: Michroma, Montserrat, sans-serif; text-shadow: 0 2px 8px #ddb9b9; font-weight: 900; -webkit-text-stroke: 0.4px #111010; letter-spacing: -0.02em;"><?= e($sliderImages[0]['text']) ?></span>
+                <span id="main-slider-text" class="text-2xl md:text-4xl text-left px-0 py-0 pb-0 tracking-tight transition-all duration-1000 ease-out" style="font-family: Michroma, Montserrat, sans-serif; letter-spacing: -0.02em;"><?= e($sliderImages[0]['text']) ?></span>
             </div>
             <button type="button" class="main-slider-prev absolute left-4 top-1/2 -translate-y-1/2 z-30 p-0 bg-transparent border-none outline-none" aria-label="Previous slide">
                 <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><polyline points="32,12 16,24 32,36" stroke="#d32f2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>

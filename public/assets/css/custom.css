@@ -482,3 +482,18 @@ w-28 {
         transition: none;
     }
 }
+
+/* Main hero slider caption: white text with a clearly visible black outline. */
+#main-slider-text {
+    color: #e84545;
+    font-weight: 900;
+    -webkit-text-stroke: 1.5px #000;
+    paint-order: stroke fill;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+@media (min-width: 768px) {
+    #main-slider-text {
+        -webkit-text-stroke-width: 2.5px;
+    }
+}
