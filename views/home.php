@@ -16,7 +16,7 @@ $clientImages = site_json('home.client_images');
 <div class="min-h-screen w-full flex flex-col bg-(--background) text-(--foreground)">
 
     <section class="border-b px-2 sm:px-4 md:px-0">
-        <div class="main-slider absolute top-0 left-0 right-0 w-full h-152 overflow-hidden flex items-center justify-center bg-black/90 rounded-3xl shadow-2xl">
+        <div class="main-slider absolute top-0 left-0 right-0 w-full h-152 overflow-hidden flex items-center justify-center bg-black/90 shadow-2xl">
             <?php foreach ($sliderImages as $index => $image): ?>
                 <img class="main-slide absolute top-0 left-0 w-full h-full object-cover z-10 <?= $index === 0 ? '' : 'hidden' ?>" src="<?= e($image['src']) ?>" alt="<?= e($image['alt']) ?>" data-text="<?= e($image['text']) ?>" data-main-slide>
             <?php endforeach; ?>

@@ -9,6 +9,7 @@
     /* ------------------------------------------------------------------ */
     const header = $('#site-header');
     if (header) {
+        header.style.transition = 'transform 300ms ease';
         let lastScrollY = window.scrollY;
         let lastDirection = null;
         let lastToggleY = window.scrollY;
@@ -23,7 +24,7 @@
                 lastDirection = null;
                 lastToggleY = 0;
                 lastScrollY = 0;
-                header.style.display = '';
+                header.style.transform = '';
                 return;
             }
             const direction = current > lastScrollY ? 'down' : 'up';
@@ -33,10 +34,10 @@
             }
             if (direction === 'down' && visible && current - lastToggleY > HIDE_THRESHOLD) {
                 visible = false;
-                header.style.display = 'none';
+                header.style.transform = 'translateY(-100%)';
             } else if (direction === 'up' && !visible && lastToggleY - current > SHOW_THRESHOLD) {
                 visible = true;
-                header.style.display = '';
+                header.style.transform = '';
             }
             lastScrollY = current;
         };
