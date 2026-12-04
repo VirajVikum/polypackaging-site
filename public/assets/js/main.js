@@ -341,20 +341,36 @@
     /* ------------------------------------------------------------------ */
     /* Reveal on scroll                                                    */
     /* ------------------------------------------------------------------ */
+    // Articles in editable content don't carry the attribute themselves.
+    $$('main article:not([data-reveal])').forEach((element) => element.setAttribute('data-reveal', ''));
+
     const revealElements = $$('[data-reveal]');
-    // Always ensure in-view class is added for accessibility/initial visibility
-    revealElements.forEach((element) => element.classList.add('in-view'));
-    // IntersectionObserver enhancement: remove in-view when scrolls away (optional)
-    if ('IntersectionObserver' in window && revealElements.length > 0) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                    observer.unobserve(entry.target);
+    if (revealElements.length > 0) {
+        const showReveal = (element) => element.classList.add('in-view');
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        showReveal(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+            revealElements.forEach((element) => {
+                const rect = element.getBoundingClientRect();
+                const isOnScreen = rect.top < window.innerHeight && rect.bottom > 0;
+                if (isOnScreen) {
+                    showReveal(element);
+                } else {
+                    element.classList.remove('in-view');
                 }
+                observer.observe(element);
             });
-        }, { threshold: 0.1 });
-        revealElements.forEach((element) => observer.observe(element));
+        } else {
+            revealElements.forEach(showReveal);
+        }
     }
 
     /* ------------------------------------------------------------------ */

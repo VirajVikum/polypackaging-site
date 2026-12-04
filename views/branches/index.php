@@ -1,6 +1,6 @@
 <div class="min-h-screen bg-(--background) px-4 sm:px-6 md:px-8 py-12">
     <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-12">
+        <div class="text-center mb-12" data-reveal>
             <h1 class="text-4xl md:text-5xl font-extrabold text-red-600 mb-4 font-[Montserrat,sans-serif]">Our Branches</h1>
             <p class="text-lg text-(--foreground) max-w-2xl mx-auto">Visit our branches across different locations to experience our services and products.</p>
         </div>
@@ -9,7 +9,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <?php foreach ($branches as $branch): ?>
                     <?php $branchImage = ! empty($branch['image']) ? (str_starts_with((string) $branch['image'], '/') ? $branch['image'] : '/' . $branch['image']) : null; ?>
-                    <a href="/branches/<?= e($branch['slug']) ?>" class="group">
+                    <a href="/branches/<?= e($branch['slug']) ?>" class="group" data-reveal>
                         <div class="bg-(--card) rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition border border-(--card) h-full flex flex-col">
                             <?php if ($branchImage !== null): ?>
                                 <div class="w-full h-48 overflow-hidden bg-gray-200">
@@ -34,7 +34,7 @@
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <div class="text-center py-12"><p class="text-(--foreground) text-lg">No branches available.</p></div>
+            <div class="text-center py-12" data-reveal><p class="text-(--foreground) text-lg">No branches available.</p></div>
         <?php endif; ?>
     </div>
 </div>

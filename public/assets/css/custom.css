@@ -497,3 +497,11 @@ w-28 {
         -webkit-text-stroke-width: 2.5px;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

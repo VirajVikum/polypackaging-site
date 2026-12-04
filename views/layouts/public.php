@@ -36,6 +36,7 @@ $logoUrl = asset('pp_logo.png');
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset('assets/css/app.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('assets/css/custom.css')) ?>">
+    <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
     <script>
         (function () {
             var saved = localStorage.getItem('appearance') || 'system';

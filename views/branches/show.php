@@ -1,11 +1,11 @@
 <?php $branchImage = ! empty($branch['image']) ? (str_starts_with((string) $branch['image'], '/') ? $branch['image'] : '/' . $branch['image']) : null; ?>
 <div class="min-h-screen bg-(--background) px-4 sm:px-6 md:px-8 py-12">
     <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-8">
+        <div class="text-center mb-8" data-reveal>
             <h1 class="text-4xl md:text-5xl font-extrabold text-red-600 font-[Montserrat,sans-serif]"><?= e($branch['name']) ?></h1>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start mb-12" data-reveal>
             <div class="flex flex-col justify-start">
                 <div class="bg-(--card) p-6 rounded-lg space-y-6">
                     <div>
@@ -49,7 +49,7 @@
         </div>
 
         <?php if (! empty($branch['latitude']) && ! empty($branch['longitude'])): ?>
-            <div class="mt-16 pt-12 border-t border-(--card)">
+            <div class="mt-16 pt-12 border-t border-(--card)" data-reveal>
                 <h2 class="text-2xl font-bold text-red-600 mb-6 font-[Montserrat,sans-serif]">Location</h2>
                 <div class="w-full rounded-2xl overflow-hidden shadow-lg border-2 border-red-600">
                     <div id="branch-map" class="w-full h-[400px]" data-latitude="<?= e($branch['latitude']) ?>" data-longitude="<?= e($branch['longitude']) ?>"></div>
