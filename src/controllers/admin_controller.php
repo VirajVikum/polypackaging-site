@@ -288,11 +288,13 @@ function controller_admin_content_save(string $page): void
     }
 
     if ($config['kind'] === 'html') {
-        set_site_content($config['key'], (string) ($_POST['content'] ?? ''));
         if (isset($config['introKey'])) {
             set_site_content($config['introKey'], trim((string) ($_POST['intro'] ?? '')));
+            flash($config['title'] . ' intro updated. Page HTML is file-managed.');
+            back();
         }
-        flash($config['title'] . ' content updated.');
+
+        flash($config['title'] . ' HTML is file-managed and cannot be updated from the admin panel.', 'error');
         back();
     }
 

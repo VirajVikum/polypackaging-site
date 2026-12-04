@@ -21,6 +21,8 @@ function asset(string $path): string
 /**
  * Read an editable content value, falling back to the bundled default.
  *
+ * HTML page content is file-managed and always read from defaults.
+ *
  * @return mixed
  */
 function site_content(string $key)
@@ -30,10 +32,14 @@ function site_content(string $key)
     }
 
     if (! array_key_exists($key, $GLOBALS['site_content_cache'])) {
-        $row = fetch_one('SELECT value FROM site_content WHERE key = ?', [$key]);
-        $GLOBALS['site_content_cache'][$key] = $row === null
-            ? ($GLOBALS['content_defaults'][$key] ?? null)
-            : $row['value'];
+        if (str_ends_with($key, '.html')) {
+            $GLOBALS['site_content_cache'][$key] = $GLOBALS['content_defaults'][$key] ?? null;
+        } else {
+            $row = fetch_one('SELECT value FROM site_content WHERE key = ?', [$key]);
+            $GLOBALS['site_content_cache'][$key] = $row === null
+                ? ($GLOBALS['content_defaults'][$key] ?? null)
+                : $row['value'];
+        }
     }
 
     return $GLOBALS['site_content_cache'][$key];

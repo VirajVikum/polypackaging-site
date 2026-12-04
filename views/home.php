@@ -34,11 +34,11 @@ $clientImages = site_json('home.client_images');
 
     <section style="margin-top: calc(38rem - 8rem);" class="py-10 sm:py-14 md:py-16 flex justify-center border-b bg-transparent px-2 sm:px-4 md:px-0">
         <div class="max-w-3xl w-full flex flex-col items-center px-2 sm:px-6 md:px-10 py-6 sm:py-8 md:py-10">
-            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-8 sm:mb-10 md:mb-12 text-red-600 font-[Montserrat,sans-serif] tracking-tight drop-shadow-lg text-center">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 sm:mb-10 md:mb-12 text-red-600 font-[Montserrat,sans-serif] tracking-tight drop-shadow-lg text-center">
                 Who We Are
-                <span class="block mx-auto mt-2 w-16 h-1 rounded-full bg-linear-to-r from-red-500 via-black to-red-500 opacity-80"></span>
+                <!-- <span class="block mx-auto mt-2 w-16 h-1 rounded-full bg-linear-to-r from-red-500 via-black to-red-500 opacity-80"></span> -->
             </h2>
-            <p class="text-base sm:text-lg md:text-xl font-normal text-center text-(--foreground) font-[Inter,sans-serif] leading-relaxed max-w-2xl mt-4 mb-0" data-typewriter data-speed="7" data-text="<?= e($whoWeAreText) ?>"></p>
+            <p class="text-base sm:text-lg md:text-xl font-normal text-center text-(--foreground) font-[Inter,sans-serif] leading-relaxed max-w-2xl mt-0 mb-0" data-typewriter data-speed="7" data-text="<?= e($whoWeAreText) ?>"></p>
         </div>
     </section>
 

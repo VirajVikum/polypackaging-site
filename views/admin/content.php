@@ -2,18 +2,16 @@
     <?php if ($config['kind'] === 'html'): ?>
         <form method="post" action="/admin/content/<?= e($page) ?>" class="space-y-5 rounded-2xl border border-(--border) bg-(--card) p-6">
             <?= csrf_field() ?>
+            <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
+                Page HTML is managed in source files (<code>src/content-defaults.php</code>) and is not editable from the admin panel.
+            </div>
             <?php if (isset($config['introKey'])): ?>
                 <div class="space-y-2">
                     <label class="field-label" for="intro">Intro text</label>
                     <textarea id="intro" name="intro" rows="3" class="field-input h-auto py-2"><?= e(old('intro', $intro)) ?></textarea>
                 </div>
+                <button type="submit" class="btn btn-primary">Save Intro</button>
             <?php endif; ?>
-            <div class="space-y-2">
-                <label class="field-label" for="content">Page HTML</label>
-                <textarea id="content" name="content" rows="24" spellcheck="false" class="field-input h-auto py-3 font-mono text-xs leading-relaxed"><?= htmlspecialchars((string) $content, ENT_QUOTES, 'UTF-8') ?></textarea>
-                <p class="text-xs text-muted-foreground">Full HTML is allowed. Tailwind utility classes from the public site are available.</p>
-            </div>
-            <button type="submit" class="btn btn-primary">Save <?= e($config['title']) ?></button>
         </form>
     <?php elseif ($config['kind'] === 'contact'): ?>
         <form method="post" action="/admin/content/<?= e($page) ?>" class="space-y-6 rounded-2xl border border-(--border) bg-(--card) p-6">

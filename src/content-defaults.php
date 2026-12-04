@@ -24,7 +24,7 @@ return [
     ],
     'home.client_images' => ['a.png', 'a - Copy.png', 'd.png', 'd - Copy.png', 'g.png', 'g - Copy.png', 'jkj.png', 'ng.png', 'ng - Copy.png', 'sd.png', 'sd - Copy.png', '4.png'],
     'about.html' => <<<'HTML'
-<section data-reveal class="relative w-full py-10 sm:py-10 md:py-10 px-4 sm:px-6 md:px-8 bg-white in-view">
+<!-- <section data-reveal class="relative w-full py-10 sm:py-10 md:py-10 px-6 sm:px-8 md:px-12 bg-white in-view">
     <div class="mx-auto max-w-5xl">
         <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight text-red-600">A Legacy of Excellence in Flexible Packaging</h1>
         <p class="text-lg sm:text-xl md:text-2xl font-light leading-relaxed max-w-3xl text-black">With over 30 years of experience, Polypackaging Industries (Pvt) Ltd is the leading flexible packaging manufacturer in Sri Lanka's North Western Province, specializing in high-quality Roto Gravure and Flexographic printing solutions.</p>
@@ -33,9 +33,9 @@ return [
             <a href="/contact" class="px-8 py-3 rounded-full border-2 border-red-600 text-red-600 font-semibold hover:bg-red-50 transition">Get in Touch</a>
         </div>
     </div>
-</section>
+</section> -->
 
-<section data-reveal class="py-10 sm:py-10 md:py-12 px-4 sm:px-6 md:px-8 bg-(--background) in-view">
+<section data-reveal class="py-10 sm:py-10 md:py-12 px-6 sm:px-8 md:px-12 bg-(--background) in-view">
     <div class="mx-auto max-w-6xl">
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-12 text-red-600 text-center">Our Journey</h2>
         <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
@@ -52,18 +52,20 @@ return [
     </div>
 </section>
 
-<section data-reveal class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-8 bg-gray-50 dark:bg-gray-900 in-view">
+<section data-reveal class="py-16 sm:py-20 md:py-24 px-16 sm:px-8 md:px-12 bg-white dark:bg-white in-view">
     <div class="mx-auto max-w-5xl">
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-12 text-red-600 text-center">Our Manufacturing Process</h2>
-        <div class="relative w-full overflow-hidden rounded-xl shadow-xl" style="padding-bottom: 56.25%;">
-            <iframe class="absolute top-0 left-0 w-full h-full border-0 rounded-xl" src="https://www.youtube.com/embed/REwskyBW7ik" title="Polypackaging Manufacturing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="px-10 sm:px-8 md:px-12">
+            <div class="relative w-full overflow-hidden rounded-xl shadow-xl" style="padding-bottom: 56.25%;">
+                <iframe class="absolute top-0 left-0 w-full h-full border-0 rounded-xl" src="https://www.youtube.com/embed/REwskyBW7ik" title="Polypackaging Manufacturing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
         </div>
     </div>
 </section>
 
-<section data-reveal class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-8 bg-(--card) in-view">
+<section data-reveal class="py-16 sm:py-20 md:py-24 px-6 sm:px-8 md:px-12 bg-(--card) in-view">
     <div class="mx-auto max-w-5xl">
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-12 text-red-600 text-center">Our Core Values</h2>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-12 text-red-600 text-center pt-8">Our Core Values</h2>
         <div class="grid md:grid-cols-3 gap-8">
             <div class="stagger-item p-8 rounded-2xl bg-(--background) border-2 border-red-600/20 hover:border-red-600 hover:shadow-lg transform transition-all duration-1000">
                 <div class="text-4xl mb-4 text-red-600">✓</div>
@@ -84,19 +86,19 @@ return [
     </div>
 </section>
 
-<section data-reveal class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-8 bg-(--background) in-view">
+<section data-reveal class="py-16 sm:py-20 md:py-24 px-6 sm:px-8 md:px-12 bg-(--background) in-view pt-8">
     <div class="mx-auto max-w-5xl">
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-12 text-red-600 text-center">Key Milestones</h2>
-        <div class="space-y-8">
-            <div class="stagger-item flex gap-6 md:gap-8 transform transition-all duration-1200">
+        <div class="space-y-8 pl-8">
+            <div class="stagger-item flex gap-6 md:gap-8 transform transition-all duration-1200 pb-2">
                 <div class="flex-shrink-0"><div class="flex items-center justify-center h-16 w-16 rounded-full bg-red-600 text-white font-bold text-lg">94</div></div>
                 <div class="flex-1 pt-2"><h3 class="text-xl font-bold text-red-600 mb-2">Founded</h3><p class="text-(--foreground) leading-relaxed">Polypackaging Industries (Pvt) Ltd established as a trusted flexible packaging provider</p></div>
             </div>
-            <div class="stagger-item flex gap-6 md:gap-8 transform transition-all duration-1200">
+            <div class="stagger-item flex gap-6 md:gap-8 transform transition-all duration-1200  pb-2">
                 <div class="flex-shrink-0"><div class="flex items-center justify-center h-16 w-16 rounded-full bg-red-600 text-white font-bold text-lg">05</div></div>
                 <div class="flex-1 pt-2"><h3 class="text-xl font-bold text-red-600 mb-2">ISO Certification</h3><p class="text-(--foreground) leading-relaxed">Achieved ISO 22000:2005 certification for food safety standards</p></div>
             </div>
-            <div class="stagger-item flex gap-6 md:gap-8 transform transition-all duration-1200">
+            <div class="stagger-item flex gap-6 md:gap-8 transform transition-all duration-1200 pb-2">
                 <div class="flex-shrink-0"><div class="flex items-center justify-center h-16 w-16 rounded-full bg-red-600 text-white font-bold text-lg">10</div></div>
                 <div class="flex-1 pt-2"><h3 class="text-xl font-bold text-red-600 mb-2">Expansion</h3><p class="text-(--foreground) leading-relaxed">Expanded operations with state-of-the-art Roto Gravure and Flexographic printing technology</p></div>
             </div>
@@ -108,16 +110,16 @@ return [
     </div>
 </section>
 
-<section data-reveal class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-8 bg-gradient-to-r from-white to-white text-black in-view">
+<section data-reveal class="py-16 sm:py-20 md:py-24 px-6 sm:px-8 md:px-12 bg-gradient-to-r from-white to-white text-black in-view pt-8">
     <div class="mx-auto max-w-4xl text-center">
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6">Why Choose Polypackaging?</h2>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-12 text-red-600 text-center">Why Choose Polypackaging?</h2>
         <p class="text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl mx-auto">We combine decades of expertise with cutting-edge technology and a genuine commitment to your success. From innovative design to food-safe solutions, we deliver packaging that protects your products and enhances your brand.</p>
         <div class="grid md:grid-cols-3 gap-6 mb-12">
             <div class="bg-white/10 backdrop-blur rounded-xl p-6"><div class="text-3xl mb-3">🏭</div><h3 class="font-bold mb-2">30+ Years Experience</h3><p>Proven track record in flexible packaging excellence</p></div>
             <div class="bg-white/10 backdrop-blur rounded-xl p-6"><div class="text-3xl mb-3">🎯</div><h3 class="font-bold mb-2">ISO Certified</h3><p>ISO 22000:2005 certified for food safety standards</p></div>
             <div class="bg-white/10 backdrop-blur rounded-xl p-6"><div class="text-3xl mb-3">🌍</div><h3 class="font-bold mb-2">Global Reach</h3><p>Serving customers across diverse international markets</p></div>
         </div>
-        <a href="/contact" class="inline-block px-10 py-4 bg-white text-red-600 font-bold rounded-full hover:bg-gray-100 transition text-lg">Contact Us Today</a>
+        <!-- <a href="/contact" class="inline-block px-10 py-4 bg-white text-red-600 font-bold rounded-full hover:bg-gray-100 transition text-lg">Contact Us Today</a> -->
     </div>
 </section>
 HTML,
