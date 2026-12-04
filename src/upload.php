@@ -24,6 +24,37 @@ function uploaded_file(array $file): ?array
 }
 
 /**
+ * Normalize a multiple-file $_FILES entry into a list of file arrays.
+ *
+ * @param array<string, mixed> $files
+ * @return array<int, array<string, mixed>>
+ */
+function uploaded_files_array(array $files): array
+{
+    if (! isset($files['name'])) {
+        return [];
+    }
+
+    if (! is_array($files['name'])) {
+        $single = uploaded_file($files);
+        return $single === null ? [] : [$single];
+    }
+
+    $normalized = [];
+    foreach (array_keys($files['name']) as $index) {
+        $normalized[] = [
+            'name' => $files['name'][$index] ?? '',
+            'type' => $files['type'][$index] ?? '',
+            'tmp_name' => $files['tmp_name'][$index] ?? '',
+            'error' => $files['error'][$index] ?? UPLOAD_ERR_NO_FILE,
+            'size' => $files['size'][$index] ?? 0,
+        ];
+    }
+
+    return $normalized;
+}
+
+/**
  * Extract a single file entry from a keyed $_FILES structure such as
  * $_FILES['images']['name'][2].
  *
@@ -51,7 +82,7 @@ function keyed_upload(array $files, string $key): ?array
  *
  * @param array<string, mixed>|null $file
  */
-function handle_image_upload(?array $file, string $directory, ?string $existing = null): ?string
+function handle_image_upload(?array $file, string $directory, ?string $existing = null, int $maxBytes = MAX_UPLOAD_BYTES): ?string
 {
     $file = uploaded_file($file ?? []);
     if ($file === null) {
@@ -71,8 +102,9 @@ function handle_image_upload(?array $file, string $directory, ?string $existing 
         return $existing;
     }
 
-    if ((int) ($file['size'] ?? 0) > MAX_UPLOAD_BYTES) {
-        flash('Images must be smaller than 5 MB.', 'error');
+    if ((int) ($file['size'] ?? 0) > $maxBytes) {
+        $maxMb = (int) ceil($maxBytes / (1024 * 1024));
+        flash('Images must be smaller than ' . $maxMb . ' MB.', 'error');
 
         return $existing;
     }

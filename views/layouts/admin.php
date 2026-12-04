@@ -5,12 +5,12 @@ $adminNav = [
     ['title' => 'Products', 'href' => '/admin/products', 'icon' => '▣'],
     ['title' => 'Product Types', 'href' => '/admin/product-types', 'icon' => '◫'],
     ['title' => 'Branches', 'href' => '/admin/branches', 'icon' => '◉'],
+    ['title' => 'News & Events', 'href' => '/admin/news-events', 'icon' => '▤'],
     ['title' => 'Users', 'href' => '/admin/users', 'icon' => '♙'],
 ];
 $contentNav = [
     ['title' => 'Homepage', 'href' => '/admin/content/home'],
     ['title' => 'About Us', 'href' => '/admin/content/about'],
-    ['title' => 'News & Events', 'href' => '/admin/content/news-events'],
     ['title' => 'Careers', 'href' => '/admin/content/careers'],
     ['title' => 'Contact', 'href' => '/admin/content/contact'],
     ['title' => 'Site Settings', 'href' => '/admin/content/settings'],

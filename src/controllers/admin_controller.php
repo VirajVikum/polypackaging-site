@@ -49,6 +49,18 @@ function admin_resources(): array
                 ['name' => 'image', 'label' => 'Branch image', 'type' => 'image'],
             ],
         ],
+        'news-events' => [
+            'label' => 'News & Events',
+            'singular' => 'News/Event',
+            'table' => 'news_events',
+            'directory' => 'news-events',
+            'fields' => [
+                ['name' => 'year', 'label' => 'Year / Date', 'type' => 'text'],
+                ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'required' => true],
+                ['name' => 'body', 'label' => 'Details', 'type' => 'textarea'],
+                ['name' => 'images', 'label' => 'Images', 'type' => 'images', 'max' => 5, 'maxBytes' => 3145728],
+            ],
+        ],
     ];
 }
 
@@ -58,7 +70,7 @@ function admin_content_pages(): array
     return [
         'home' => ['title' => 'Homepage', 'kind' => 'home'],
         'about' => ['title' => 'About Us', 'kind' => 'html', 'key' => 'about.html'],
-        'news-events' => ['title' => 'News and Events', 'kind' => 'html', 'key' => 'news_events.html', 'introKey' => 'news_events.intro'],
+        'news-events' => ['title' => 'News & Events', 'kind' => 'intro', 'introKey' => 'news_events.intro'],
         'careers' => ['title' => 'Careers', 'kind' => 'html', 'key' => 'careers.html', 'introKey' => 'careers.intro'],
         'contact' => ['title' => 'Contact Us', 'kind' => 'contact'],
         'settings' => ['title' => 'Site Settings', 'kind' => 'settings'],
@@ -102,6 +114,7 @@ function controller_admin_resource_index(string $resource): void
         'resource' => $resource,
         'config' => $config,
         'items' => $items,
+        'intro' => $resource === 'news-events' ? (string) site_content('news_events.intro') : null,
     ], 'admin');
 }
 
@@ -149,6 +162,34 @@ function admin_collect_resource_data(array $config): array
             continue;
         }
 
+        if ($type === 'images') {
+            $max = (int) ($field['max'] ?? 5);
+            $maxBytes = (int) ($field['maxBytes'] ?? MAX_UPLOAD_BYTES);
+            $existing = json_decode((string) ($_POST[$name . '_existing'] ?? '[]'), true);
+            $existing = is_array($existing) ? array_values(array_filter($existing, static fn ($v) => is_string($v) && $v !== '')) : [];
+            $remove = $_POST[$name . '_remove'] ?? [];
+            $remove = is_array($remove) ? $remove : [];
+            $kept = array_values(array_filter($existing, static fn ($path) => ! in_array($path, $remove, true)));
+
+            $uploads = uploaded_files_array($_FILES[$name] ?? []);
+            foreach ($uploads as $upload) {
+                if ((int) ($upload['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+                    continue;
+                }
+                if (count($kept) >= $max) {
+                    $errors[$name] = 'You can upload up to ' . $max . ' images.';
+                    break;
+                }
+                $saved = handle_image_upload($upload, (string) $config['directory'], null, $maxBytes);
+                if ($saved !== null && $saved !== '') {
+                    $kept[] = $saved;
+                }
+            }
+
+            $data[$name] = json_encode(array_slice($kept, 0, $max), JSON_UNESCAPED_SLASHES);
+            continue;
+        }
+
         if (($field['required'] ?? false) && $value === '') {
             $errors[$name] = 'The ' . strtolower((string) $field['label']) . ' field is required.';
         }
@@ -176,7 +217,7 @@ function admin_collect_resource_data(array $config): array
 function admin_current_id(): ?int
 {
     $matches = [];
-    if (preg_match('#/admin/(?:products|product-types|branches)/(\d+)#', $_SERVER['REQUEST_URI'] ?? '', $matches) === 1) {
+    if (preg_match('#/admin/(?:products|product-types|branches|news-events)/(\d+)#', $_SERVER['REQUEST_URI'] ?? '', $matches) === 1) {
         return (int) $matches[1];
     }
 
@@ -295,6 +336,14 @@ function controller_admin_content_save(string $page): void
         }
 
         flash($config['title'] . ' HTML is file-managed and cannot be updated from the admin panel.', 'error');
+        back();
+    }
+
+    if ($config['kind'] === 'intro') {
+        if (isset($config['introKey'])) {
+            set_site_content($config['introKey'], trim((string) ($_POST['intro'] ?? '')));
+        }
+        flash($config['title'] . ' intro updated.');
         back();
     }
 

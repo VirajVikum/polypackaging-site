@@ -269,6 +269,7 @@
         const show = (nextIndex) => {
             index = (nextIndex + testimonialCards.length) % testimonialCards.length;
             const wrapper = testimonialCards[0].parentElement;
+            window.clearTimeout(timer);
             wrapper.style.opacity = '0';
             window.setTimeout(() => {
                 testimonialCards.forEach((card, i) => card.classList.toggle('hidden', i !== index));
@@ -277,14 +278,11 @@
                     dot.classList.toggle('bg-gray-400/40', i !== index);
                 });
                 wrapper.style.opacity = '1';
+                timer = window.setTimeout(() => show(index + 1), 4000);
             }, 500);
         };
-        const restart = () => {
-            window.clearTimeout(timer);
-            timer = window.setTimeout(() => show(index + 1), 4000);
-        };
-        dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.testimonialDot)); restart(); }));
-        restart();
+        dots.forEach((dot) => dot.addEventListener('click', () => show(Number(dot.dataset.testimonialDot))));
+        timer = window.setTimeout(() => show(index + 1), 4000);
     }
 
     /* ------------------------------------------------------------------ */

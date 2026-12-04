@@ -102,7 +102,12 @@ function controller_branch_show(string $slug): void
 
 function controller_news_events(): void
 {
-    view('news-events', ['title' => 'News and Events']);
+    $items = fetch_all('SELECT * FROM news_events ORDER BY id DESC');
+
+    view('news-events', [
+        'title' => 'News and Events',
+        'items' => $items,
+    ]);
 }
 
 function controller_careers(): void

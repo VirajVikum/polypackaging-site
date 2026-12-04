@@ -13,6 +13,15 @@
                 <button type="submit" class="btn btn-primary">Save Intro</button>
             <?php endif; ?>
         </form>
+    <?php elseif ($config['kind'] === 'intro'): ?>
+        <form method="post" action="/admin/content/<?= e($page) ?>" class="space-y-5 rounded-2xl border border-(--border) bg-(--card) p-6">
+            <?= csrf_field() ?>
+            <div class="space-y-2">
+                <label class="field-label" for="intro">Intro text</label>
+                <textarea id="intro" name="intro" rows="4" class="field-input h-auto py-2"><?= e(old('intro', $intro)) ?></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Intro</button>
+        </form>
     <?php elseif ($config['kind'] === 'contact'): ?>
         <form method="post" action="/admin/content/<?= e($page) ?>" class="space-y-6 rounded-2xl border border-(--border) bg-(--card) p-6">
             <?= csrf_field() ?>

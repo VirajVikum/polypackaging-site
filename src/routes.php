@@ -146,22 +146,22 @@ switch (true) {
     case $method === 'GET' && $path === '/admin/dashboard':
         controller_admin_dashboard();
         break;
-    case $method === 'GET' && preg_match('#^/admin/(products|product-types|branches)$#', $path, $matches) === 1:
+    case $method === 'GET' && preg_match('#^/admin/(products|product-types|branches|news-events)$#', $path, $matches) === 1:
         controller_admin_resource_index($matches[1]);
         break;
-    case $method === 'GET' && preg_match('#^/admin/(products|product-types|branches)/create$#', $path, $matches) === 1:
+    case $method === 'GET' && preg_match('#^/admin/(products|product-types|branches|news-events)/create$#', $path, $matches) === 1:
         controller_admin_resource_form($matches[1], null);
         break;
-    case $method === 'POST' && preg_match('#^/admin/(products|product-types|branches)/store$#', $path, $matches) === 1:
+    case $method === 'POST' && preg_match('#^/admin/(products|product-types|branches|news-events)/store$#', $path, $matches) === 1:
         controller_admin_resource_store($matches[1]);
         break;
-    case $method === 'GET' && preg_match('#^/admin/(products|product-types|branches)/(\d+)/edit$#', $path, $matches) === 1:
+    case $method === 'GET' && preg_match('#^/admin/(products|product-types|branches|news-events)/(\d+)/edit$#', $path, $matches) === 1:
         controller_admin_resource_form($matches[1], (int) $matches[2]);
         break;
-    case $method === 'POST' && preg_match('#^/admin/(products|product-types|branches)/(\d+)/update$#', $path, $matches) === 1:
+    case $method === 'POST' && preg_match('#^/admin/(products|product-types|branches|news-events)/(\d+)/update$#', $path, $matches) === 1:
         controller_admin_resource_update($matches[1], (int) $matches[2]);
         break;
-    case $method === 'POST' && preg_match('#^/admin/(products|product-types|branches)/(\d+)/delete$#', $path, $matches) === 1:
+    case $method === 'POST' && preg_match('#^/admin/(products|product-types|branches|news-events)/(\d+)/delete$#', $path, $matches) === 1:
         controller_admin_resource_delete($matches[1], (int) $matches[2]);
         break;
 

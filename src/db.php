@@ -79,6 +79,15 @@ function ensure_schema(PDO $connection): void
             latitude TEXT,
             longitude TEXT
         );
+        CREATE TABLE IF NOT EXISTS news_events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            year TEXT,
+            title TEXT NOT NULL,
+            body TEXT,
+            images TEXT,
+            created_at TEXT,
+            updated_at TEXT
+        );
         CREATE TABLE IF NOT EXISTS site_content (
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL,
@@ -90,8 +99,12 @@ function ensure_schema(PDO $connection): void
     if (! column_exists($connection, 'users', 'role')) {
         $connection->exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'");
     }
+    if (! column_exists($connection, 'news_events', 'images')) {
+        $connection->exec('ALTER TABLE news_events ADD COLUMN images TEXT');
+    }
 
     seed_site_content($connection);
+    seed_news_events($connection);
 
     $adminCount = (int) $connection->query("SELECT COUNT(*) FROM users WHERE role = 'admin'")->fetchColumn();
     if ($adminCount === 0) {
@@ -122,6 +135,25 @@ function seed_site_content(PDO $connection): void
     foreach ($defaults as $key => $value) {
         $stored = is_array($value) ? json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : (string) $value;
         $statement->execute([$key, $stored, $timestamp]);
+    }
+}
+
+function seed_news_events(PDO $connection): void
+{
+    $count = (int) $connection->query('SELECT COUNT(*) FROM news_events')->fetchColumn();
+    if ($count > 0) {
+        return;
+    }
+
+    $timestamp = date('Y-m-d H:i:s');
+    $statement = $connection->prepare('INSERT INTO news_events (year, title, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?)');
+    $items = [
+        ['2026', 'New flexible packaging solutions', 'Explore our latest food-safe and eco-friendly packaging options designed for a wide range of industries.'],
+        ['2026', 'Commitment to sustainability', 'Our recycling initiatives continue to help clients reduce waste while keeping their products protected.'],
+    ];
+
+    foreach ($items as $item) {
+        $statement->execute([$item[0], $item[1], $item[2], $timestamp, $timestamp]);
     }
 }
 
